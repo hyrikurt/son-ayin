@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Son Ayin</title>
+<meta name="description" content="Kadehi birine uzat. Ya o içer ya sen. 4-8 kişilik gizli rollü blöf oyunu.">
+<meta property="og:title" content="Son Ayin: Buyur, iç!">
+<meta property="og:image" content="https://hyrikurt.github.io/son-ayin/medya/afis.webp">
+<link rel="icon" href="medya/taki/balik.webp">
+<style>
+@font-face{font-family:Rammetto;src:url(medya/font/Rammetto.woff2);font-display:swap}
+@font-face{font-family:Rubik;src:url(medya/font/Rubik.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--erik:#2a1622;--krem:#fff0d6;--tabela:#ffd98c;--koyu:#43130c;--zehir:#8fdc2c;--serbet:#ff9a2e;--hali:#0f5a52;--sahne:#8a2f35}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--erik);color:var(--krem);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h2,h3,.dugme,.ad{font-family:Rammetto,Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4.4vw,50px)}h3{font-size:clamp(20px,2vw,25px)}p{margin:0;max-width:62ch}
+.ic{max-width:1240px;margin:auto}
+section{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+/* Oyundaki gibi zincirle asılı tabela */
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 30px;border:0;border-radius:32px;background:linear-gradient(#ffe6ae,#f6c66a);box-shadow:inset 0 0 0 5px #d9a13f,0 6px 0 #6b3417;color:var(--koyu);font-size:20px;text-decoration:none;cursor:pointer}
+.dugme:hover{filter:brightness(1.07)}.dugme:active{transform:translateY(4px);box-shadow:inset 0 0 0 5px #d9a13f,0 2px 0 #6b3417}
+:focus-visible{outline:4px solid var(--zehir);outline-offset:3px}
+/* Açılış */
+.acilis{position:relative;min-height:min(100svh,66.6vw);padding:0;display:grid;justify-items:center;align-content:space-between;background:#200f12}
+.acilis>picture,.acilis>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.acilis h1{position:relative;margin:clamp(12px,2vw,28px) 0 0}.acilis h1 img{width:clamp(210px,27vw,430px);height:auto}
+.alt{background:var(--sahne);padding-block:clamp(26px,3.4vw,44px)}
+.alt .ic{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.alt p{font:400 clamp(23px,3vw,36px)/1.15 Rammetto,Rubik,sans-serif}.alt small{display:block;font:400 17px/1.5 Rubik,sans-serif;margin-top:8px}
+.alt nav{display:flex;flex-wrap:wrap;gap:14px}
+/* Film */
+.film video{width:100%;aspect-ratio:16/9;border-radius:22px;background:#000}
+.film h2{margin-bottom:26px}
+/* Kadro */
+.kadro{background:var(--z,#8a2f35);transition:background .35s}
+.kadro .ic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px clamp(24px,5vw,72px);align-items:center}
+.sahne{align-self:end;border:0;padding:0;background:none;cursor:pointer;width:100%}
+.sahne video{width:100%;aspect-ratio:560/630;object-fit:cover;max-height:640px;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000) intersect,linear-gradient(#0000,#000 5%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000) intersect,linear-gradient(#0000,#000 5%,#000 95%,#0000)}
+.ad{font-size:clamp(38px,6vw,72px);margin:22px 0 10px}
+.soz{margin:22px 0;min-height:104px}.soz b{display:block;font:400 clamp(21px,2.5vw,31px)/1.25 Rammetto,Rubik,sans-serif;color:var(--tabela)}.soz span{font-size:18px}
+.anlar{display:flex;flex-wrap:wrap;gap:10px}
+.anlar button{min-height:48px;padding:8px 20px;border:0;border-radius:26px;background:var(--erik);color:var(--krem);font:600 17px Rubik,sans-serif;cursor:pointer}
+.anlar button[aria-pressed=true]{background:var(--tabela);color:var(--koyu)}
+.secim{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:26px}
+.secim button{border:0;padding:0;border-radius:16px;overflow:hidden;background:none;cursor:pointer;color:var(--krem);box-shadow:0 0 0 3px #0003}
+.secim button[aria-pressed=true]{box-shadow:0 0 0 5px var(--tabela)}
+.secim img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 22%}
+.not{grid-column:1/-1;font-size:15px;margin-top:10px}
+/* Nasıl oynanır */
+.kural{background:var(--hali)}
+.kural ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.kural img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-bottom:16px}
+.kural h3{margin-bottom:6px}
+.taraf{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.taraf div{padding:24px 28px;border-radius:18px;background:var(--serbet);color:#35120a}.taraf div+div{background:var(--zehir);color:#17300a}
+/* Mekânlar */
+.mekan{padding:0;display:grid;grid-template-columns:1fr 1fr}
+.mekan figure{margin:0;position:relative}.mekan img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.mekan figcaption{position:absolute;inset:auto 0 0;padding:70px max(5vw,16px) 26px;background:linear-gradient(#0000,#1a0b14d9)}
+/* Takılar */
+.takilar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;margin-top:32px}
+.takilar video{width:100%;border-radius:16px;aspect-ratio:320/360}.takilar div{text-align:center;font-weight:600;line-height:1.25}.takilar video{margin-bottom:8px}
+.menuler{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}.menuler figure{margin:0}.menuler img{width:100%;border-radius:18px}.menuler figcaption{margin-top:10px}
+footer{background:#1c0d17;padding:44px max(5vw,16px)}footer .ic{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center}footer img{width:150px}footer p{font-size:15px}
+@media(max-width:820px){
+ .acilis{min-height:74svh}.acilis>picture img{object-position:47% 100%}
+ .kadro .ic{grid-template-columns:minmax(0,1fr)}.sahne video{max-height:52svh;margin:auto}.secim{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .kural ol,.taraf,.mekan,.menuler{grid-template-columns:minmax(0,1fr)}.takilar{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){.takilar{grid-template-columns:repeat(2,minmax(0,1fr))}.alt nav,.alt nav a{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kadro{transition:none}}
+</style>
+</head>
+<body>
+<header class="acilis">
+ <picture><img src="medya/afis.webp" width="1920" height="1280" alt="Sekiz fasulye biçimli karakter, vapur salonunda altın kapaklı bir kadehin arkasında dizilmiş"></picture>
+ <h1><img src="medya/logo.webp" width="727" height="340" alt="Son Ayin"></h1>
+</header>
+<section class="alt"><div class="ic">
+ <p>Kadehi birine uzat. Ya o içer ya sen.<small>4-8 kişilik gizli rollü blöf oyunu. İçinde zehir mi şerbet mi var, yalnız ikram eden bilir.</small></p>
+ <nav aria-label="Sayfa"><a class="dugme" href="#film">Filmi izle</a><a class="dugme" href="#kadro">Sesleri dinle</a></nav>
+</div></section>
+
+<section class="film" id="film"><div class="ic">
+ <h2>Bir akşam, bir dakikadan kısa</h2>
+ <video controls playsinline preload="none" poster="medya/film.webp" src="medya/film.mp4"></video>
+</div></section>
+
+<section class="kadro" id="kadro"><div class="ic">
+ <button class="sahne" id="sahne" aria-label="Yeniden oynat"><video id="oyuncu" playsinline preload="metadata"></video></button>
+ <div>
+  <h2 style="font-size:clamp(22px,2.4vw,28px)">Kelime yok, dert çok</h2>
+  <div class="ad" id="ad"></div>
+  <p id="kim"></p>
+  <div class="soz" aria-live="polite"><b id="hece"></b><span id="anlam"></span></div>
+  <div class="anlar" id="anlar"></div>
+ </div>
+ <div class="secim" id="secim"></div>
+ <p class="not">Herkes kendi uydurma hecesiyle konuşur, ne dediği yazıdan okunur. Böylece aynı sesler her dilde çalışır. Buradaki sesler yapay zekâyla üretilmiş üslup örnekleri. Oyundaki kayıtlar bu üslupla yenilenecek.</p>
+</div></section>
+
+<section class="kural"><div class="ic">
+ <h2>Oyun iki karardan ibaret</h2>
+ <ol>
+  <li><img src="medya/oyun_uzat.webp" loading="lazy" alt="Oyuncu zehir şişesini masadaki birine sürüklüyor"><h3>Kime, hangi şişe?</h3><p>Zehri ya da şerbeti birinin önüne sürükle. Ne döktüğünü yalnız sen görürsün.</p></li>
+  <li><img src="medya/oyun_karar.webp" loading="lazy" alt="Kadeh oyuncunun önünde, iki elin altında İç ve Sen iç yazıyor"><h3>İç ya da “Sen iç!”</h3><p>Geri itersen uzatan içer. Ama bir kadeh içene kadar bir daha itemezsin.</p></li>
+  <li><img src="medya/oyun_zehir.webp" loading="lazy" alt="Müdür zehirli kadehi içmiş, kadehten yeşil köpük çıkıyor"><h3>Üçüncü zehirde bayılırsın</h3><p>Bayılan mutfağa gider ve oradan domates atar. Şerbet içen Konuk ise yanındakinin maskesinin altını görür.</p></li>
+ </ol>
+ <div class="taraf"><div><h3>Konuklar</h3><p>Tarikat’ın Baş’ını bayıltırsa kazanır.</p></div><div><h3>Tarikat</h3><p>İki kişiler ve birbirlerini tanırlar. Baş düşmeden mutfak dolarsa kazanırlar.</p></div></div>
+</div></section>
+
+<section class="mekan" aria-label="Mekânlar">
+ <figure><img src="medya/mekan_vapur.webp" loading="lazy" alt="Gece Boğaz’da, kırmızı koltuklu ahşap vapur salonunda oyun masası"><figcaption><h3>Son Vapur</h3><p>Boğaz’da gecenin son seferi.</p></figcaption></figure>
+ <figure><img src="medya/mekan_bulut.webp" loading="lazy" alt="Mor bulutların üstündeki iskelede, ay ışığında oyun masası"><figcaption><h3>Bulut Evi</h3><p>Şehrin üstünde, kapısı boşluğa açılan bir ev.</p></figcaption></figure>
+</section>
+
+<section><div class="ic">
+ <h2>Takılar da rol yapar</h2>
+ <p style="margin-top:12px">Her takı sen içerken, blöf yaparken ya da kazanınca kendi numarasını yapar. Yalnız görünüştür, oyunda üstünlük sağlamaz.</p>
+ <div class="takilar" id="takilar"></div>
+ <div class="menuler">
+  <figure><img src="medya/lobi.webp" loading="lazy" alt="Oyun lobisi: dört oyuncu ve garson yan yana"><figcaption>Lobide herkes ayakta bekler. Kodu paylaş, gelen yanına dizilsin.</figcaption></figure>
+  <figure><img src="medya/kulis.webp" loading="lazy" alt="Kulis ekranı: karakter, renk ve takı seçimi"><figcaption>Kuliste karakterini, rengini ve takını seçersin. Satın almadan denersin.</figcaption></figure>
+ </div>
+</div></section>
+
+<footer><div class="ic"><img src="medya/logo.webp" loading="lazy" alt="Son Ayin"><p>Windows için geliştiriliyor, henüz çıkmadı.<br>Godot 4.8 ile yapılıyor. Bu sayfadaki bütün görüntüler oyunun kendi sahneleriyle çekildi.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i)
+const AN=[['ikram','İkram ediyor'],['sen_ic','“Sen iç!”'],['zehir','Zehir içti'],['serbet','Şerbet içti'],['gul','Gülüyor']]
+const ANLAM=['“Buyur, çok güzel oldu.” Bu kadar tatlıysa şüphelen.','“Hayır, sen iç!”','Zehirdi. Belli etmemeye çalışıyor.','Şerbetmiş. Rahatladı.','Sana gülüyor.']
+const K=[
+['mudur','Müdür','#8c2833','Kendini fazla önemser. Zehir içse bile makamını bozmaz.',['Hımmm... bu-yuu?','Haaa?! Yo! Yo yo yo! Sen!','Glk. Hık! Bööööğk.','Aaaaah. Mmmh. Nyam.','Hö. Hö hö. Hö hö höööö!']],
+['teyze','Teyze','#6c8c8c','Herkesi sever, her şeyi merak eder.',['Ayyy... ci-ciii?','Üüü! Cık cık cık! Sen!','Hıık! Uyyy. Ügh... üüügh.','Ohhh. Ciii. Şlup.','Hi! Hi hi hi! Hiiiii!']],
+['bickin','Bıçkın','#bc9041','Mahallenin ağır abisi. Kaşı kalkınca konu kapanır.',['Şşt. Hop. Ya-ğııı?','Eee?! Hoop! Yo! Sen!','Hop, khh! Eğh. Ööğğ.','Haaay. Tıss. Yağ.','Kıh! Kıh kıh kıh! Haaay!']],
+['diva','Diva','#38785c','Bayılmayı bile alkış için yapar.',['Laaa... lü-lüüü?','Aaa! Ah! Ah! Seeen!','La, glk! Laaaaığğğh...','Aaaaah. Lüüü. Mua.','Ha! Ha ha ha! Haaaaaa!']],
+['profesor','Profesör','#7e528f','Her kadehi deney sanır.',['A! Hı-hı... bip?','Ne?! Nı nı nı! Sen! Sen!','Hmm... ıp! Ip ıp! Böğk.','Aha! Oooh. Bip.','Hıh! Hıh hıh! Hııı hıh!']],
+['kasap','Kasap','#4c81a8','Kocaman, ağır, içi yumuşak.',['Uhhh. Et? Gıııp?','Grrr! Yo. Sen.','Gıp. Uh-oh. Gurrrğğğ.','Uhhhh. Ooom. Nom.','Hu. Hu. Hu hu huuu.']],
+['cirak','Çırak','#b05635','İlk günü. Tencereyi neden taktığını bilmiyor.',['Ii... şe-şey... a-al?','Iıı! Yo-yo! S-sen!','Hıp! Aaa. A-a-aığk!','Fiyuuu. Ohh. Hi.','Pf! Pfff! Hi-hik! Hik!']],
+['falci','Falcı','#49448f','Sonunu biliyor, söylemiyor.',['Mmmuuu... huuu?','Hah! Tsss! Seeen.','Muuu, hkk! Hooöööğ.','Mmmmm. Huuu. Ahh.','Heh. Heh heh. Hehehehe!']]]
+const T=[['balik','Uçan Balık'],['bulut','Kişisel Bulut'],['cam','Yaylı Gözlük'],['anahtar','Kurma Anahtarı'],['ev','Guguklu Ev'],['hale','Kiralık Hale'],['demlik','Uçan Demlik'],['disko','Disko Topu'],['papagan','Papağan'],['trafik','Trafik Lambası'],['sapka','Çekirge Şapka'],['vapur','Minik Vapur']]
+let k=0,a=4
+const v=$('oyuncu')
+$('secim').innerHTML=K.map((x,i)=>`<button data-k="${i}" aria-label="${x[1]}"><img src="medya/kisi/${x[0]}.webp" alt=""></button>`).join('')
+$('anlar').innerHTML=AN.map((x,i)=>`<button data-a="${i}">${x[1]}</button>`).join('')
+$('takilar').innerHTML=T.map(x=>`<div><video muted loop playsinline preload="none" poster="medya/taki/${x[0]}.webp" src="medya/taki/${x[0]}.mp4"></video>${x[1]}</div>`).join('')
+function goster(cal){
+ const x=K[k]
+ $('kadro').style.setProperty('--z',x[2]);$('ad').textContent=x[1];$('kim').textContent=x[3];$('hece').textContent=x[4][a];$('anlam').textContent=ANLAM[a]
+ for(const b of $('secim').children)b.setAttribute('aria-pressed',b.dataset.k==k)
+ for(const b of $('anlar').children)b.setAttribute('aria-pressed',b.dataset.a==a)
+ v.poster=`medya/kisi/${x[0]}.webp`;v.src=`medya/kisi/${x[0]}_${AN[a][0]}.mp4`
+ if(cal)v.play().catch(()=>{})
+}
+$('secim').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;goster(true)}}
+$('anlar').onclick=e=>{const b=e.target.closest('button');if(b){a=+b.dataset.a;goster(true)}}
+$('sahne').onclick=()=>{v.currentTime=0;v.play().catch(()=>{})}
+goster(false)
+// Takılar yalnız ekrandayken döner.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const goz=new IntersectionObserver(L=>{for(const e of L)e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()},{threshold:.3})
+ document.querySelectorAll('#takilar video').forEach(o=>goz.observe(o))
+}
+}
+</script>
+</body>
+</html>
